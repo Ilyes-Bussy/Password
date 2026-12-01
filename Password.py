@@ -1,3 +1,5 @@
+import hashlib
+import json
 password = input("Choisissez un mot de passe sécurisé : ")
 
 carractere = [".", ",", ";", ":", "!", "?", "…", "¡", "¿", "'", "\"", "«", "»", "“", "”", "‘", "’", "‹", "›", "-", "–", "—", "_", "/", "\\", "|", "¦", "(", ")", "[", "]", "{", "}", "<", ">", "@", "#", "&", "*", "~", "^", "°", "•", "·", "©", "®", "™", "§", "¶", "†", "‡", "€", "$", "£", "¥", "¢", "¤", "₿", "₹", "₽", "₩", "+", "-", "×", "÷", "=", "≠", "≈", "±", "%", "‰", "<", ">", "≤", "≥", "∞", "√", "∑", "∏", "∆", "π", "µ", "Ω", "²", "³", "¹", "½", "¼", "¾", "À", "Â", "Ä", "É", "È", "Ê", "Ë", "Î", "Ï", "Ô", "Ö", "Ù", "Û", "Ü", "Ÿ", "Ç", "æ", "Æ", "œ", "Œ", "ß", "ñ", "Ñ", "ø", "Ø", "å", "Å"]
@@ -10,10 +12,11 @@ chiffre = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 n = 8
 
+with open("password.json") as f:
+    data = json.load(f)
 
 
-
-while  (len(set(password).intersection(lettre)) == 0 or len(set(password).intersection(minuscule)) == 0 or len(set(password).intersection(chiffre)) == 0 or len(password) < n or len(set(password).intersection(carractere)) == 0 ):
+while  (len(set(password).intersection(lettre)) == 0 or len(set(password).intersection(minuscule)) == 0 or len(set(password).intersection(chiffre)) == 0 or len(password) < n or len(set(password).intersection(carractere)) == 0  ):
     if len(set(password).intersection(lettre)) == 0:
         print('Ne contient pas de Majuscule')
         password = input('Créez un autre mot de passe: ')
@@ -31,6 +34,24 @@ while  (len(set(password).intersection(lettre)) == 0 or len(set(password).inters
         password = input('Créez un autre mot de passe: ')
 
 print("Mot de Passe valide")
+
+
+hash_password = hashlib.sha256(password.encode()).hexdigest()
+print(hash_password)
+
+
+
+user = input("Votre nom d'utilisateur : ")
+data[user] = hash_password
+
+while hash_password in data.values():
+    if hash_password in data.values():
+        print("Mot de passe déjà utilisé")
+        password = input("Saisisez un nouveau mdp : ")
+
+
+with open("password.json", "w") as f:
+    json.dump(data, f)
 
 
 
