@@ -33,21 +33,55 @@ while  (len(set(password).intersection(lettre)) == 0 or len(set(password).inters
         print('Ne contient pas de chiffre')
         password = input('Créez un autre mot de passe: ')
 
-print("Mot de Passe valide")
 
 
 hash_password = hashlib.sha256(password.encode()).hexdigest()
-print(hash_password)
+
+
+
+
+
+
+while hash_password in data.values() or len(set(password).intersection(lettre)) == 0 or len(set(password).intersection(minuscule)) == 0 or len(set(password).intersection(chiffre)) == 0 or len(password) < n or len(set(password).intersection(carractere)) == 0:
+    if hash_password in data.values():
+        print("Mot de passe déjà utilisé")
+        password = input("Saisisez un nouveau mdp : ")
+        hash_password = hashlib.sha256(password.encode()).hexdigest()
+    elif len(set(password).intersection(lettre)) == 0:
+        print('Ne contient pas de Majuscule')
+        password = input('Créez un autre mot de passe: ')
+        hash_password = hashlib.sha256(password.encode()).hexdigest()
+    elif len(password) < n:
+        print('Nombre minimum de caractères:', n)
+        password = input('Créez un autre mot de passe: ')
+        hash_password = hashlib.sha256(password.encode()).hexdigest()
+    elif len(set(password).intersection(carractere)) == 0:
+        print('Ne contient pas de caractère spécial')
+        password = input('Créez un autre mot de passe: ')
+        hash_password = hashlib.sha256(password.encode()).hexdigest()
+    elif len(set(password).intersection(minuscule)) == 0:
+        print('Ne contient pas de Minuscule')
+        password = input('Créez un autre mot de passe: ')
+        hash_password = hashlib.sha256(password.encode()).hexdigest()
+    elif len(set(password).intersection(chiffre)) == 0:
+        print('Ne contient pas de chiffre')
+        password = input('Créez un autre mot de passe: ')
+        hash_password = hashlib.sha256(password.encode()).hexdigest()
+print("Mot de passe valide")
 
 
 
 user = input("Votre nom d'utilisateur : ")
+
+while user in data:
+    if user in data:
+        print("Nom d'utilisateur déjà utiliser")
+        user = input("Nouveau nom d'utilisateur : ")
+
 data[user] = hash_password
 
-while hash_password in data.values():
-    if hash_password in data.values():
-        print("Mot de passe déjà utilisé")
-        password = input("Saisisez un nouveau mdp : ")
+
+
 
 
 with open("password.json", "w") as f:
