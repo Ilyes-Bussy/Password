@@ -12,8 +12,11 @@ chiffre = ["0", "1", "2", "3", "4", "5", "6", "7", "8", "9"]
 
 n = 8
 
-with open("password.json") as f:
-    data = json.load(f)
+try:
+    with open("password.json") as f:
+    	data = json.load(f)
+except FileNotFoundError:
+    data = {}
 
 
 while  (len(set(password).intersection(lettre)) == 0 or len(set(password).intersection(minuscule)) == 0 or len(set(password).intersection(chiffre)) == 0 or len(password) < n or len(set(password).intersection(carractere)) == 0  ):
